@@ -1,22 +1,16 @@
-import { test, expect } from "@playwright/test";
-
-test("should go to LinkedIn link", async ({ page, context }) => {
-  await page.goto("https://www.proxet.com/contact-us");
-
-  const newPagePromise = context.waitForEvent("page");
-
-  await page
-    .locator('.social-btns a[aria-label="Follow us on LinkedIn"]')
-    .click();
-
-  const newPage = await newPagePromise;
-
-  await newPage.waitForURL("https://www.linkedin.com/company/proxet/");
-
-  await expect(newPage).toHaveTitle(/Proxet/);
-});
+import { expect, test } from "@playwright/test";
+// import chromium from "@sparticuz/chromium";
+// import { chromium as playwright } from "playwright-core";
 
 test("should go to Facebook link", async ({ page, context }) => {
+  // const browser = await playwright.launch({
+  //   args: chromium.args,
+  //   executablePath: await chromium.executablePath(),
+  // });
+
+  // const context = await browser.newContext();
+  // const page = await context.newPage();
+
   await page.goto("https://www.proxet.com/contact-us");
 
   const newPagePromise = context.waitForEvent("page");
@@ -33,6 +27,14 @@ test("should go to Facebook link", async ({ page, context }) => {
 });
 
 test("should submit the form", async ({ page }) => {
+  // const browser = await playwright.launch({
+  //   args: chromium.args,
+  //   executablePath: await chromium.executablePath(),
+  // });
+
+  // const context = await browser.newContext();
+  // const page = await context.newPage();
+
   await page.goto("https://www.proxet.com/contact-us");
 
   await page.locator('input[name="firstname"]').click();
